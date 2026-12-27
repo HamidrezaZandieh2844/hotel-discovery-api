@@ -152,7 +152,7 @@ app/
     seed.py                 load and validate data/hotels.json at startup
     hotel_repository.py     HotelRepository protocol and its in-memory implementation
 data/hotels.json            the mock dataset
-docs/                       a Postman collection of sample requests
+docs/                       the design document (PDF) and a Postman collection
 ```
 
 - **Routes** handle HTTP only: they validate input, call the repository and the domain
@@ -167,6 +167,10 @@ docs/                       a Postman collection of sample requests
 There is no service layer, because it would only forward calls, and no database, because
 the data is read-only and small. `TRADEOFFS.md` explains these choices and what would
 change them.
+
+The design I worked from is in `docs/hotel-discovery-api-design.pdf`: an overview, the
+high-level design, the API contract, the data model, and the trade-offs with the test
+plan. It was written before the code and updated as decisions changed.
 
 ## Data modeling
 
@@ -192,7 +196,7 @@ I used Claude Code (Anthropic) throughout, and worked design-first:
   contract, the data model, the module structure and a test plan. I reviewed it over
   several rounds and made the decisions, including using Python, filtering price on the
   lowest rate, adding `min_star_rating`, keeping rooms out of the hotel detail, and
-  leaving a database out.
+  leaving a database out. The result is the design document in `docs/`.
 - **Seed data.** Claude Code extracted the JSON from the provided PDF with a one-off
   script and checked the result (40 hotels, 42 rooms, accented names intact).
 - **Code and tests.** Claude Code wrote the code test-first from that design: tests,
