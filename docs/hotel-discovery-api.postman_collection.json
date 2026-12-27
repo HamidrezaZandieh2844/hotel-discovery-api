@@ -1,0 +1,1024 @@
+{
+  "info": {
+    "name": "Hotel Discovery API",
+    "_postman_id": "08b0d618-87c8-4d36-a4e8-6f5502ff5607",
+    "description": "Requests for the three endpoints and their error cases. Start the service first (see README.md); the baseUrl variable defaults to http://localhost:8000. Each request has tests, so the Collection Runner checks them all.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Search hotels",
+      "description": "GET /hotels. Filters combine with AND; results are ordered by id.",
+      "item": [
+        {
+          "name": "All hotels (first page)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"40 hotels in total\", () => { const body = pm.response.json(); pm.expect(body.pagination.total).to.eql(40); });",
+                  "pm.test(\"20 on the page\", () => { const body = pm.response.json(); pm.expect(body.data.length).to.eql(20); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ]
+            }
+          }
+        },
+        {
+          "name": "By city, ignoring case",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"4 hotels in Chicago\", () => { const body = pm.response.json(); pm.expect(body.pagination.total).to.eql(4); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels?city=chicago",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "chicago"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Exact star rating",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"10 five-star hotels\", () => { const body = pm.response.json(); pm.expect(body.pagination.total).to.eql(10); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels?star_rating=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ],
+              "query": [
+                {
+                  "key": "star_rating",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Minimum star rating",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"22 hotels with 4 stars or more\", () => { const body = pm.response.json(); pm.expect(body.pagination.total).to.eql(22); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels?min_star_rating=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ],
+              "query": [
+                {
+                  "key": "min_star_rating",
+                  "value": "4"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Minimum price",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"7 hotels from 400\", () => { const body = pm.response.json(); pm.expect(body.pagination.total).to.eql(7); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Compared with each hotel's lowest nightly rate, returned as price_from.",
+            "url": {
+              "raw": "{{baseUrl}}/hotels?min_price=400",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ],
+              "query": [
+                {
+                  "key": "min_price",
+                  "value": "400"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Maximum price",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"4 hotels up to 85\", () => { const body = pm.response.json(); pm.expect(body.pagination.total).to.eql(4); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels?max_price=85",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ],
+              "query": [
+                {
+                  "key": "max_price",
+                  "value": "85"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Combined filters",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels?city=chicago&min_star_rating=4&max_price=300",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "chicago"
+                },
+                {
+                  "key": "min_star_rating",
+                  "value": "4"
+                },
+                {
+                  "key": "max_price",
+                  "value": "300"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Second page",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"starts at hotel-21\", () => { const body = pm.response.json(); pm.expect(body.data[0].id).to.eql(\"hotel-21\"); });",
+                  "pm.test(\"offset echoed\", () => { const body = pm.response.json(); pm.expect(body.pagination.offset).to.eql(20); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels?limit=20&offset=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "offset",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Small page",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"5 on the page\", () => { const body = pm.response.json(); pm.expect(body.data.length).to.eql(5); });",
+                  "pm.test(\"total unchanged\", () => { const body = pm.response.json(); pm.expect(body.pagination.total).to.eql(40); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels?limit=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "No matches",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"empty list\", () => { const body = pm.response.json(); pm.expect(body.data.length).to.eql(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "An empty result is a 200 with an empty list, not an error.",
+            "url": {
+              "raw": "{{baseUrl}}/hotels?city=atlantis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "atlantis"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hotel details",
+      "description": "GET /hotels/{id}. A bare hotel object without rooms.",
+      "item": [
+        {
+          "name": "One hotel",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"id\", () => { const body = pm.response.json(); pm.expect(body.id).to.eql(\"hotel-01\"); });",
+                  "pm.test(\"no rooms in the detail\", () => { const body = pm.response.json(); pm.expect(body.rooms === undefined).to.eql(true); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels/hotel-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels",
+                "hotel-01"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Unknown hotel",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"code\", () => { const body = pm.response.json(); pm.expect(body.error.code).to.eql(\"HOTEL_NOT_FOUND\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels/hotel-99",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels",
+                "hotel-99"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room availability and pricing",
+      "description": "GET /hotels/{id}/rooms. A room is returned only if every night from check_in up to, not including, check_out is open. The mock data has availability for 10 to 14 July 2026.",
+      "item": [
+        {
+          "name": "Three nights at hotel-01",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"3 nights\", () => { const body = pm.response.json(); pm.expect(body.nights).to.eql(3); });",
+                  "pm.test(\"one room\", () => { const body = pm.response.json(); pm.expect(body.data.length).to.eql(1); });",
+                  "pm.test(\"total price\", () => { const body = pm.response.json(); pm.expect(body.data[0].total_price).to.eql(897); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels/hotel-01/rooms?check_in=2026-07-10&check_out=2026-07-13",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels",
+                "hotel-01",
+                "rooms"
+              ],
+              "query": [
+                {
+                  "key": "check_in",
+                  "value": "2026-07-10"
+                },
+                {
+                  "key": "check_out",
+                  "value": "2026-07-13"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Two nights at hotel-05",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"one room\", () => { const body = pm.response.json(); pm.expect(body.data.length).to.eql(1); });",
+                  "pm.test(\"total price\", () => { const body = pm.response.json(); pm.expect(body.data[0].total_price).to.eql(290); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels/hotel-05/rooms?check_in=2026-07-12&check_out=2026-07-14",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels",
+                "hotel-05",
+                "rooms"
+              ],
+              "query": [
+                {
+                  "key": "check_in",
+                  "value": "2026-07-12"
+                },
+                {
+                  "key": "check_out",
+                  "value": "2026-07-14"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hotel with no open nights",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"no rooms\", () => { const body = pm.response.json(); pm.expect(body.data.length).to.eql(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "No availability is a 200 with an empty list.",
+            "url": {
+              "raw": "{{baseUrl}}/hotels/hotel-04/rooms?check_in=2026-07-10&check_out=2026-07-11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels",
+                "hotel-04",
+                "rooms"
+              ],
+              "query": [
+                {
+                  "key": "check_in",
+                  "value": "2026-07-10"
+                },
+                {
+                  "key": "check_out",
+                  "value": "2026-07-11"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Longest allowed stay (30 nights)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"30 nights\", () => { const body = pm.response.json(); pm.expect(body.nights).to.eql(30); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels/hotel-01/rooms?check_in=2026-07-10&check_out=2026-08-09",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels",
+                "hotel-01",
+                "rooms"
+              ],
+              "query": [
+                {
+                  "key": "check_in",
+                  "value": "2026-07-10"
+                },
+                {
+                  "key": "check_out",
+                  "value": "2026-08-09"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Unknown hotel",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"code\", () => { const body = pm.response.json(); pm.expect(body.error.code).to.eql(\"HOTEL_NOT_FOUND\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels/hotel-99/rooms?check_in=2026-07-10&check_out=2026-07-13",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels",
+                "hotel-99",
+                "rooms"
+              ],
+              "query": [
+                {
+                  "key": "check_in",
+                  "value": "2026-07-10"
+                },
+                {
+                  "key": "check_out",
+                  "value": "2026-07-13"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Errors",
+      "description": "Every error has the shape {error: {code, message, details}}.",
+      "item": [
+        {
+          "name": "Unknown query parameter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"code\", () => { const body = pm.response.json(); pm.expect(body.error.code).to.eql(\"VALIDATION_ERROR\"); });",
+                  "pm.test(\"names the field\", () => { const body = pm.response.json(); pm.expect(body.error.details[0].field).to.eql(\"stars\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A typo fails loudly instead of returning every hotel.",
+            "url": {
+              "raw": "{{baseUrl}}/hotels?stars=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ],
+              "query": [
+                {
+                  "key": "stars",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Star rating out of range",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"names the field\", () => { const body = pm.response.json(); pm.expect(body.error.details[0].field).to.eql(\"star_rating\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels?star_rating=6",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ],
+              "query": [
+                {
+                  "key": "star_rating",
+                  "value": "6"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "min_price above max_price",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"issue\", () => { const body = pm.response.json(); pm.expect(body.error.details[0].issue).to.eql(\"must not be less than min_price\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels?min_price=300&max_price=100",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ],
+              "query": [
+                {
+                  "key": "min_price",
+                  "value": "300"
+                },
+                {
+                  "key": "max_price",
+                  "value": "100"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Limit above 100",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"names the field\", () => { const body = pm.response.json(); pm.expect(body.error.details[0].field).to.eql(\"limit\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels?limit=101",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "101"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Missing dates",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"two problems\", () => { const body = pm.response.json(); pm.expect(body.error.details.length).to.eql(2); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels/hotel-01/rooms",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels",
+                "hotel-01",
+                "rooms"
+              ]
+            }
+          }
+        },
+        {
+          "name": "check_out not after check_in",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"issue\", () => { const body = pm.response.json(); pm.expect(body.error.details[0].issue).to.eql(\"must be after check_in\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels/hotel-01/rooms?check_in=2026-07-13&check_out=2026-07-10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels",
+                "hotel-01",
+                "rooms"
+              ],
+              "query": [
+                {
+                  "key": "check_in",
+                  "value": "2026-07-13"
+                },
+                {
+                  "key": "check_out",
+                  "value": "2026-07-10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Date in the wrong format",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"names the field\", () => { const body = pm.response.json(); pm.expect(body.error.details[0].field).to.eql(\"check_in\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels/hotel-01/rooms?check_in=07/10/2026&check_out=2026-07-13",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels",
+                "hotel-01",
+                "rooms"
+              ],
+              "query": [
+                {
+                  "key": "check_in",
+                  "value": "07/10/2026"
+                },
+                {
+                  "key": "check_out",
+                  "value": "2026-07-13"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Stay longer than 30 nights",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"names the field\", () => { const body = pm.response.json(); pm.expect(body.error.details[0].field).to.eql(\"check_out\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels/hotel-01/rooms?check_in=2026-07-10&check_out=2026-08-10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels",
+                "hotel-01",
+                "rooms"
+              ],
+              "query": [
+                {
+                  "key": "check_in",
+                  "value": "2026-07-10"
+                },
+                {
+                  "key": "check_out",
+                  "value": "2026-08-10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Unknown route",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"code\", () => { const body = pm.response.json(); pm.expect(body.error.code).to.eql(\"ROUTE_NOT_FOUND\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/motels",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "motels"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Wrong method",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 405\", () => pm.response.to.have.status(405));",
+                  "pm.test(\"code\", () => { const body = pm.response.json(); pm.expect(body.error.code).to.eql(\"METHOD_NOT_ALLOWED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/hotels",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hotels"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
